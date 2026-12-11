@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <meta name="description" content="Turn long URLs into neat, shareable links with Linkdrop.">
+    <title>Linkdrop — shorter links, cleaner sharing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Linkdrop home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>linkdrop</span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Your links, in one place</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="sparkle">✳</span> THE LITTLE LINK MAKER</div>
+        <h1 id="page-title">Long story?<br><span>Make it shorter.</span></h1>
+        <p class="hero-copy">One clean link is all it takes to share the good stuff.</p>
+
+        <form class="shorten-card" id="shorten-form">
+          <label class="field-label" for="url-input">Paste your long URL</label>
+          <div class="url-field">
+            <span class="link-icon" aria-hidden="true">↗</span>
+            <input id="url-input" name="url" type="url" placeholder="https://your-very-long-link.com/..." autocomplete="url" required>
+            <button class="shorten-button" type="submit">
+              <span>Shorten link</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="alias-row">
+            <span class="alias-prefix" id="alias-prefix">linkdrop.local/</span>
+            <input id="alias-input" name="alias" type="text" maxlength="32" placeholder="Add a custom ending (optional)" aria-label="Optional custom link ending">
+          </div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="trust-note"><span aria-hidden="true">✦</span> Free, fast, and ready to share.</div>
+      </section>
+
+      <section class="links-section" aria-labelledby="links-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">YOUR LITTLE COLLECTION</p>
+            <h2 id="links-heading">Recent links <span class="count-pill" id="link-count">0</span></h2>
+          </div>
+          <button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh links" title="Refresh links">↻</button>
+        </div>
+        <div class="links-list" id="links-list">
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">↗</span>
+            <p>No links yet. Your first one is just above.</p>
+          </div>
+        </div>
+        <p class="list-note" id="list-note">Links are saved on this server and visible to everyone who uses it.</p>
+      </section>
+    </main>
+
+    <footer><span class="brand-mini">↗</span> Made for sharing a little easier.</footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
